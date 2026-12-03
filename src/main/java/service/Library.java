@@ -47,8 +47,9 @@ public class Library {
             throw new IllegalArgumentException("Книга не найдена: " + bookId);
         }
         if (!book.isTaken()) {
-            logger.warn("Предупреждение: Попытка вернуть книгу \"{}\", которая и так в библиотеке", book.getTitle());
-            throw new IllegalStateException("Книга и так в библиотеке");
+            logger.warn("Предупреждение: Попытка вернуть книгу \"{}\", " 
+                    + "которая и так в библиотеке", book.getTitle());
+                                throw new IllegalStateException("Книга и так в библиотеке");
         }
         book.setTaken(false);
         repository.save(book);

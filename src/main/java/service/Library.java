@@ -16,7 +16,7 @@ public class Library {
     public Library(BookRepository repository) {
         this.repository = repository;
     }
-
+//dfgvhjkl;fgthjoidfcvkdfpvdfvjmcdimjvinrdviepdrovn ioerdfinvoiedrnvoindroeknvokdnmroeknvgierhirrihnoihvgo
     public void addBook(Book book) {
         repository.save(book);
     }
@@ -32,7 +32,6 @@ public class Library {
         if (book.isTaken()) {
             logger.warn("Предупреждение: Попытка выдать книгу \"{}\", "
                     + "но она уже на руках", book.getTitle());
-            // Я убрал огромный отступ здесь!
             throw new IllegalStateException("Книга уже на руках: " + book.getTitle());
         }
 
@@ -50,7 +49,6 @@ public class Library {
         if (!book.isTaken()) {
             logger.warn("Предупреждение: Попытка вернуть книгу \"{}\", "
                     + "которая и так в библиотеке", book.getTitle());
-            // И здесь тоже выровнял!
             throw new IllegalStateException("Книга и так в библиотеке");
         }
         book.setTaken(false);

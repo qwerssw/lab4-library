@@ -30,8 +30,9 @@ public class Library {
         }
         
         if (book.isTaken()) {
-            logger.warn("Предупреждение: Попытка выдать книгу \"{}\", но она уже на руках", book.getTitle()); 
-            throw new IllegalStateException("Книга уже на руках: " + book.getTitle());
+            logger.warn("Предупреждение: Попытка выдать книгу \"{}\", " 
+                    + "но она уже на руках", book.getTitle());
+                                throw new IllegalStateException("Книга уже на руках: " + book.getTitle());
         }
         
         book.setTaken(true);

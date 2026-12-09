@@ -22,7 +22,7 @@ public class Library {
     public Library(BookRepository repository, PrometheusMeterRegistry registry) {
         this.repository = repository;
         
-        // Инициализация метрик hjnmk,ll,kpjhgfdsxdrcftvgbhnjkl.,kmjhgfdfgbhnjm,ldfmcvmeodjmncvjendicvjnijdncvijendivcnefd
+        // Инициализация метрик 
         this.issuedTotal = Counter.builder("library_books_issued_total")
                 .description("Общее количество выданных книг")
                 .register(registry);

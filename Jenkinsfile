@@ -9,7 +9,7 @@ pipeline {
             }
         }
         
-        // НОВЫЙ ЭТАП (ЛР №5)
+        
         stage('Static Analysis') {
             steps {
                 echo 'Запуск статического анализа Checkstyle...'

@@ -14,7 +14,7 @@ public class Library {
     private static final Logger logger = LoggerFactory.getLogger(Library.class);
     private final BookRepository repository;
 
-    // Счетчики (Метрики)аспм итьббльотирпмасвчыявчаспмриолдбльотрпавычвсамитьлдогрнпавчысапмрито
+    // Счетчики (Метрики)
     private final Counter issuedTotal;
     private final Counter returnedTotal;
     private final Counter errorsTotal;

@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import io.micrometer.prometheus.PrometheusConfig;
+import io.micrometer.prometheus.PrometheusMeterRegistry;
 import model.Book;
 import model.Reader;
 import repository.BookRepository;
@@ -18,8 +20,11 @@ public class LibraryServiceTest {
 
     @BeforeEach
     public void setUp() {
-        BookRepository repository = new InMemoryBookRepository();
-        library = new Library(repository);
+BookRepository repository = new InMemoryBookRepository();
+
+PrometheusMeterRegistry registry = new PrometheusMeterRegistry(PrometheusConfig.DEFAULT);
+
+library = new Library(repository, registry);
         book = new Book(1, "Война и мир", "Л. Н. Толстой");
         library.addBook(book);
     }

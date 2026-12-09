@@ -1,5 +1,5 @@
-import org.apache.commons.lang3.StringUtils;
-
+import io.micrometer.prometheus.PrometheusConfig;
+import io.micrometer.prometheus.PrometheusMeterRegistry;
 import model.Book;
 import model.Reader;
 import repository.BookRepository;
@@ -7,24 +7,37 @@ import repository.InMemoryBookRepository;
 import service.Library;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
+        // 1.  реестр метрик
+        PrometheusMeterRegistry registry = 
+                new PrometheusMeterRegistry(PrometheusConfig.DEFAULT);
+
+        MetricsServer server = new MetricsServer(registry);
+        server.start();
+
         BookRepository repository = new InMemoryBookRepository();
-        Library library = new Library(repository);
+        Library library = new Library(repository, registry);
 
-        Book book1 = new Book(1, "Война и мир", "Л. Толстой");
-        library.addBook(book1);
-
+        Book book = new Book(1, "Война и мир", "Л. Толстой");
+        library.addBook(book);
         Reader reader = new Reader(1, "Иван");
 
-System.out.println("Вывод: Название книги: " + StringUtils.capitalize(book1.getTitle()));
-        library.issueBook(1, reader); 
         
+        library.issueBook(1, reader);  
+        
+
         try {
             library.issueBook(1, reader); 
-        } catch (IllegalStateException e) {
-            System.out.println("Ошибка: " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("Ожидаемая ошибка: " + e.getMessage());
         }
-        
-        library.returnBook(1);
+
+Book book2 = new Book(2, "Анна Каренина", "Л. Толстой");
+library.addBook(book2);
+library.issueBook(2, reader); 
+library.returnBook(2);        
+        library.returnBook(1); 
+   
+        Thread.sleep(600000);
     }
 }

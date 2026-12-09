@@ -14,9 +14,19 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
-    <!-- ЕДИНЫЙ БЛОК ЗАВИСИМОСТЕЙ -->
+
     <dependencies>
-        <!-- JUnit для тестов -->
+
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-core</artifactId>
+            <version>1.12.5</version>
+        </dependency>
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-registry-prometheus</artifactId>
+            <version>1.12.5</version>
+        </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -24,14 +34,12 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Твоя библиотека из ЛР №2 -->
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-lang3</artifactId>
             <version>3.14.0</version>
         </dependency>
         
-        <!-- Логирование (ЛР №5) -->
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
@@ -46,7 +54,6 @@
 
     <build>
         <plugins>
-            <!-- Плагин для создания JAR -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
@@ -60,7 +67,6 @@
                 </configuration>
             </plugin>
             
-            <!-- НОВЫЙ ПЛАГИН: Checkstyle (Статический анализ для ЛР №5) -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>

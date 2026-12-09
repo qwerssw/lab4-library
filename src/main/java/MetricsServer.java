@@ -10,10 +10,10 @@ public class MetricsServer {
     private final HttpServer server;
 
     public MetricsServer(PrometheusMeterRegistry registry) throws IOException {
-        // Создаем сервер на порту 8081
+        // Создние сервер на порту 8081
         server = HttpServer.create(new InetSocketAddress(8081), 0);
 
-        // По адресу /metrics будем отдавать метрики
+        // По адресу /metrics отдаются метрики
         server.createContext("/metrics", exchange -> {
             String response = registry.scrape();
             

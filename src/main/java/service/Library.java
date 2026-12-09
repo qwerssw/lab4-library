@@ -22,7 +22,7 @@ public class Library {
     public Library(BookRepository repository, PrometheusMeterRegistry registry) {
         this.repository = repository;
         
-        // Инициализируем метрики и даем им понятные имена
+        // Инициализация метрик 
         this.issuedTotal = Counter.builder("library_books_issued_total")
                 .description("Общее количество выданных книг")
                 .register(registry);
@@ -45,21 +45,21 @@ public class Library {
 
         if (book == null) {
             logger.error("Ошибка: Книга с ID {} не найдена", bookId);
-            errorsTotal.increment(); // +1 к ошибкам
+            errorsTotal.increment(); 
             throw new IllegalArgumentException("Книга не найдена: " + bookId);
         }
 
         if (book.isTaken()) {
             logger.warn("Предупреждение: Попытка выдать книгу \"{}\", "
                     + "но она уже на руках", book.getTitle());
-            errorsTotal.increment(); // +1 к ошибкам
+            errorsTotal.increment(); 
             throw new IllegalStateException("Книга уже на руках: " + book.getTitle());
         }
 
         book.setTaken(true);
         repository.save(book);
         logger.info("Успех: Книга \"{}\" выдана читателю {}", book.getTitle(), reader.getName());
-        issuedTotal.increment(); // +1 к выдаче
+        issuedTotal.increment(); 
     }
 
     public void returnBook(int bookId) {
@@ -67,20 +67,20 @@ public class Library {
         
         if (book == null) {
             logger.error("Ошибка: Книга с ID {} не найдена", bookId);
-            errorsTotal.increment(); // +1 к ошибкам
+            errorsTotal.increment(); 
             throw new IllegalArgumentException("Книга не найдена: " + bookId);
         }
         
         if (!book.isTaken()) {
             logger.warn("Предупреждение: Попытка вернуть книгу \"{}\", "
                     + "которая и так в библиотеке", book.getTitle());
-            errorsTotal.increment(); // +1 к ошибкам
+            errorsTotal.increment(); 
             throw new IllegalStateException("Книга и так в библиотеке");
         }
         
         book.setTaken(false);
         repository.save(book);
         logger.info("Успех: Книга \"{}\" возвращена в библиотеку", book.getTitle());
-        returnedTotal.increment(); // +1 к возврату
+        returnedTotal.increment(); 
     }
 }

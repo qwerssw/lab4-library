@@ -32,12 +32,12 @@ public class Main {
             System.out.println("Ожидаемая ошибка: " + e.getMessage());
         }
 
-Book book2 = new Book(2, "Анна Каренина", "Л. Толстой");
+Book book2 = new Book(3, "Анна Каренина", "Л. Толстой");
 library.addBook(book2);
-library.issueBook(2, reader); 
+library.issueBook(3, reader); 
 library.returnBook(2);        
         library.returnBook(1); 
    
         Thread.sleep(600000);
     }
-}
+} //mvn compile exec:java -Dexec.mainClass="Main"

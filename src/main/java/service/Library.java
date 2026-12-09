@@ -39,7 +39,6 @@ public class Library {
     public void addBook(Book book) {
         repository.save(book);
     }
-//asdftghjkjhgfdszdcfghjkjuyhtgfrdcvbnjmkiuytrfdcvbnjmkloiuytrfghjp'ihlyfyrdshrzafvghnijkoijup87tdxcvbmpok'pjui;ugftchgv
     public void issueBook(int bookId, Reader reader) {
         Book book = repository.findById(bookId);
 

@@ -23,7 +23,7 @@ public class Library {
         this.repository = repository;
         
         // Инициализация метрик 
-        this.issuedTotal = Counter.builder("library_books_issued_total")
+        this.issuedTotal = Couter.builder("library_books_issued_total")
                 .description("Общее количество выданных книг")
                 .register(registry);
                 

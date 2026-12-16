@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import config.ApplicationConfig;
 import io.micrometer.prometheus.PrometheusConfig;
 import io.micrometer.prometheus.PrometheusMeterRegistry;
 import model.Book;
@@ -20,11 +21,12 @@ public class LibraryServiceTest {
 
     @BeforeEach
     public void setUp() {
-BookRepository repository = new InMemoryBookRepository();
+        BookRepository repository = new InMemoryBookRepository();
+        ApplicationConfig config = ApplicationConfig.of("test", 2, 14);
+        PrometheusMeterRegistry registry =
+                new PrometheusMeterRegistry(PrometheusConfig.DEFAULT);
+        library = new Library(repository, config, registry);
 
-PrometheusMeterRegistry registry = new PrometheusMeterRegistry(PrometheusConfig.DEFAULT);
-
-library = new Library(repository, registry);
         book = new Book(1, "Война и мир", "Л. Н. Толстой");
         library.addBook(book);
     }
@@ -40,10 +42,12 @@ library = new Library(repository, registry);
     public void testCannotIssueAlreadyTakenBook() {
         Reader reader = new Reader(1, "Иван");
         library.issueBook(1, reader);
-        
-        IllegalStateException exception = assertThrows(IllegalStateException.class,
+
+        IllegalStateException exception = assertThrows(
+                IllegalStateException.class,
                 () -> library.issueBook(1, reader));
-        assertEquals("Книга уже на руках: Война и мир", exception.getMessage());
+        assertEquals("Книга уже на руках: Война и мир",
+                exception.getMessage());
     }
 
     @Test
@@ -51,19 +55,39 @@ library = new Library(repository, registry);
         Reader reader1 = new Reader(1, "Иван");
         Reader reader2 = new Reader(2, "Пётр");
         library.issueBook(1, reader1);
-        
-        IllegalStateException exception = assertThrows(IllegalStateException.class,
+
+        IllegalStateException exception = assertThrows(
+                IllegalStateException.class,
                 () -> library.issueBook(1, reader2));
-                
-        assertEquals("Книга уже на руках: Война и мир", exception.getMessage());
+
+        assertEquals("Книга уже на руках: Война и мир",
+                exception.getMessage());
     }
 
-   
     @Test
     public void testReturnBookSuccess() {
         Reader reader = new Reader(1, "Полина");
-        library.issueBook(1, reader); 
-        library.returnBook(1);        
-        assertFalse(book.isTaken());  
+        library.issueBook(1, reader);
+        library.returnBook(1);
+        assertFalse(book.isTaken());
+    }
+
+    @Test
+    public void testMaxBooksPerReaderLimit() {
+        Book book2 = new Book(2, "Анна Каренина", "Л. Толстой");
+        Book book3 = new Book(3, "Преступление и наказание",
+                "Ф. Достоевский");
+        library.addBook(book2);
+        library.addBook(book3);
+
+        Reader reader = new Reader(1, "Иван");
+        library.issueBook(1, reader);
+        library.issueBook(2, reader);
+
+        IllegalStateException exception = assertThrows(
+                IllegalStateException.class,
+                () -> library.issueBook(3, reader));
+        assertEquals("Превышен лимит книг на читателя: 2",
+                exception.getMessage());
     }
 }

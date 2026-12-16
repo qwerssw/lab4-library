@@ -10,17 +10,15 @@ public class MetricsServer {
     private final HttpServer server;
 
     public MetricsServer(PrometheusMeterRegistry registry) throws IOException {
-        // Создние сервер на порту 8081
         server = HttpServer.create(new InetSocketAddress(8081), 0);
 
-        // По адресу /metrics отдаются метрики
         server.createContext("/metrics", exchange -> {
             String response = registry.scrape();
-            
+
             exchange.getResponseHeaders().set(
-                    "Content-Type", 
+                    "Content-Type",
                     "text/plain; version=0.0.4; charset=utf-8");
-            
+
             exchange.sendResponseHeaders(200, response.getBytes().length);
             OutputStream os = exchange.getResponseBody();
             os.write(response.getBytes());
@@ -32,6 +30,11 @@ public class MetricsServer {
 
     public void start() {
         server.start();
-        System.out.println("Сервер метрик запущен: http://localhost:8081/metrics");
+        System.out.println(
+                "Сервер метрик запущен: http://localhost:8081/metrics");
+    }
+
+    public void stop() {
+        server.stop(0);
     }
 }

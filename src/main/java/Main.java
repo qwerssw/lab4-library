@@ -58,8 +58,10 @@ public class Main {
             System.out.println("RENEWAL_SECRET не задан");
         }
 
-        if (!"true".equals(System.getProperty("demo.skip.sleep"))) {
-            Thread.sleep(600000);
-        }
+if ("true".equals(System.getProperty("demo.skip.sleep"))) {
+    server.stop();
+    return;
+}
+Thread.sleep(600000);
     }
 }

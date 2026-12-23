@@ -20,10 +20,15 @@ public class Main {
         System.out.println("Лимит книг: " + config.getMaxBooksPerReader());
         System.out.println("Срок выдачи: " + config.getLoanDurationDays());
 
-        PrometheusMeterRegistry registry =
-                new PrometheusMeterRegistry(PrometheusConfig.DEFAULT);
-        MetricsServer server = new MetricsServer(registry);
-        server.start();
+PrometheusMeterRegistry registry =
+        new PrometheusMeterRegistry(PrometheusConfig.DEFAULT);
+
+boolean skipSleep = "true".equals(System.getProperty("demo.skip.sleep"));
+MetricsServer server = null;
+if (!skipSleep) {
+    server = new MetricsServer(registry);
+    server.start();
+}
 
         BookRepository repository = new InMemoryBookRepository();
         Library library = new Library(repository, config, registry);
@@ -35,11 +40,13 @@ public class Main {
         library.addBook(book2);
         Book book3 = new Book(3, "Преступление и наказание", "Ф. Достоевский");
         library.addBook(book3);
-
+Book book4 = new Book(4, "Преступление и наказание", "Ф. Достоевский");
+        library.addBook(book4);
         try {
             library.issueBook(1, reader);
             library.issueBook(2, reader);
             library.issueBook(3, reader);
+            library.issueBook(4, reader);
             System.out.println("Все 3 книги выданы успешно");
         } catch (Exception e) {
             System.out.println("Отказ: " + e.getMessage());
@@ -58,10 +65,17 @@ public class Main {
             System.out.println("RENEWAL_SECRET не задан");
         }
 
-if ("true".equals(System.getProperty("demo.skip.sleep"))) {
-    server.stop();
+
+
+
+if (skipSleep) {
     return;
+}
+if (server != null) {
+    server.stop();
 }
 Thread.sleep(600000);
     }
 }
+
+//mvn compile exec:java -Dexec.mainClass="Main" -Dapp.config=config/dev.properties
